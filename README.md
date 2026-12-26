@@ -2,7 +2,9 @@
 
 Apple’s cash flow statement for Q2 FY2026 shows $82.627 billion from operations. That figure covers six months. How much belongs to Q2 alone?
 
-[Open the filing explorer](https://rishabhcli.github.io/periodglass/web/) · [Evaluation screenshot](proof/eval.png) · [Trace screenshot](proof/trace.png)
+[Open the filing explorer](https://rawcdn.githack.com/rishabhcli/periodglass/2bd7394bc75f6084c36e53abd73f577f972f7a59/web/index.html) · [Evaluation screenshot](proof/eval.png) · [Trace screenshot](proof/trace.png)
+
+The demo host may show an external content notice. “Open the page” loads the app without a sign-in. [Watch the captioned walkthrough](proof/demo.mp4) or [read its captions](proof/demo.vtt).
 
 Start with the [May 1 filing](https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/aapl-20260328.htm). Its cash flow statement starts on September 28, 2025. The [January 30 filing](https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/aapl-20251227.htm) starts on the same day and ends 91 days earlier. Subtract $53.925 billion for Q1 and the remaining 91 days account for $28.702 billion.
 

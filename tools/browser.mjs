@@ -74,6 +74,12 @@ try {
       await el("#ask").press("Enter");
     };
     await p.goto(base);
+    if (
+      new URL(p.url()).hostname === "rawcdn.githack.com" &&
+      (await p.title()).includes("External Content Notice")
+    )
+      await p.getByRole("button", { name: "Open the page" }).click();
+
     await el(".amount").waitFor();
     await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     await check("opening", true);

@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.600
+How much cash did Apple generate from operations in Q2 FY2026?
+
+00:00:07.600 --> 00:00:15.200
+A search for Q2 finds $82.627 billion. The statement covers 182 days.
+
+00:00:15.200 --> 00:00:22.800
+Both filings start on September 28. Take out Q1 and the quarter comes to $28.702 billion.
+
+00:00:22.800 --> 00:00:30.400
+View run shows how the agent found a second filing and checked its dates.
+
+00:00:30.400 --> 00:00:38.000
+Every term links to the original filing. The run also includes its exact accounting tag.
+
+00:00:38.000 --> 00:00:45.600
+Ask about Q3. The agent remembers the company, fiscal year and measure.
+
+00:00:45.600 --> 00:00:53.200
+Select a bar to reopen that quarter and see its calculation.
+
+00:00:53.200 --> 00:01:00.800
+Amazon filed two amounts ending on March 31. One covers a full year.
+
+00:01:00.800 --> 00:01:08.400
+The agent excludes $113.903 billion. Only $17.015 billion belongs to Q1.
+
+00:01:08.400 --> 00:01:16.000
+Free cash flow takes two lookups: operating cash and purchases of property and equipment.
+
+00:01:16.000 --> 00:01:23.600
+The evidence file keeps all four signed terms and their filing links.
+
+00:01:23.600 --> 00:01:31.200
+Sometimes the agent should leave a cell empty. Try Nvidia’s Q2 FY2024 net income.
+
+00:01:31.200 --> 00:01:38.800
+Nvidia reported $6.188 billion. Subtracting the two cumulative figures gives $6.189 billion.
+
+00:01:38.800 --> 00:01:46.400
+That $1 million gap stays in the review file. The agent leaves its result blank.
+
+00:01:46.400 --> 00:01:54.000
+Future AGI’s local evaluator checked 24 hand-labeled questions, including eight abstentions.
+
+00:01:54.000 --> 00:02:01.600
+The first match passed 10 checks. Reading the dates and finding the prior cutoff fixed Apple’s case.
+
+00:02:01.600 --> 00:02:09.200
+The recorded trace shows the six-month value, the earlier cutoff and the subtraction.
+
+00:02:09.200 --> 00:02:16.800
+Periodglass passed all 24 development cases. Each run is open for inspection.
