@@ -164,3 +164,7 @@ test("real zero and negative activity remain valid", () => {
     assert.equal(research(copy, plan).value, amount);
   }
 });
+test("year-specific request with unnamed quarter prompts clarification even with memory", () => {
+  assert.equal(ask(db, "Microsoft revenue FY2025", plan).value, null);
+  assert.equal(ask(db, "And FY2025?", plan).value, 23952000000);
+});

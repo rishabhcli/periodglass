@@ -264,6 +264,10 @@ export function parse(db, question, memory) {
   const ranked = classify(query);
   const metric = ranked?.key || memory?.metric;
   requireFact(
+    !yy.length || qq.length || (!ranked && !names.length),
+    "That year could mean all four quarters. Please specify Q1 through Q4.",
+  );
+  requireFact(
     ranked || (!words.length && (names.length || yy.length || qq.length)),
     "Name one supported metric.",
   );
