@@ -10,6 +10,35 @@ Start with the [May 1 filing](https://www.sec.gov/Archives/edgar/data/320193/000
 
 Periodglass is a small research agent for analysts checking a quarterly number before quoting it. Ask for a single measure, then try a follow-up such as “What about Q3?” The selected company, fiscal year and measure carry over. Change them in the controls or in the question. Download evidence saves the original filing URLs, dates, tags and signed calculation as JSON. Nothing you type goes to an external model.
 
+## Best RL environment: the filing desk
+
+An analyst has to decide whether a quarterly figure belongs in a model. Can an agent earn a point by supplying the right dollar amount without opening the filing?
+
+```sh
+npm ci --ignore-scripts
+npm run desk -- --seed 42
+npm run desk -- --case NVDA:2024:2:income --trace
+npm run desk -- --all
+npm run desk -- --all --stress
+npm run test:desk
+```
+
+The first run gives each policy the same three tasks. In the Nvidia replay, the standalone quarter and the subtraction differ by $1 million. The analyst holds the figure and cites all three rows. The shortcut computes the same answer, drops the citations and awards itself a point. The environment gives it zero.
+
+The December 26 snapshot yields 682 tasks across eight issuers. The reference policy passed 682, including 19 holds. The idle policy and the shortcut each scored zero. These are checks on a public dataset. The reference policy uses the existing Periodglass resolver. The environment builds its own answer key from filing dates and amounts. It uses Future AGI Agent Learning Kit’s local evaluator to grade the evidence roles, decision and whole-dollar result. No model training or hosted service is required.
+
+`--stress` changes the amounts in memory and can flip agreement to disagreement. Each policy sees the same adjusted figures. These numbers are synthetic. The seed selects the documents only. Running again generates fresh receipts and fresh stress amounts.
+
+### Try another policy
+
+`node desk/run.mjs --stdio --seed 42` reads one JSON action per line and writes one JSON observation or result per line. A session starts with the question, available filings and four actions left. For a new set of questions, omit the seed. `--all` runs the catalog. In JavaScript, `reset(id)` in `desk/environment.mjs` returns the initial `observation` and a `step(action)` function. `cases()` lists the IDs.
+
+1. Open a filing by its accession number: `{"op":"open","accn":"0001564590-22-035087"}`. This example uses the first filing for seed 42. The returned facts include dates, amounts and individual receipt IDs. The agent keeps earlier observations.
+2. File one decision. For a lookup, a valid action has the shape `{"op":"file","decision":"publish","usd":6628000000,"evidence":{"direct":"<receipt>"}}`. Each receipt must come from the current episode. A number by itself earns nothing.
+3. For a derived quarter, cite `total` and `prior` and subtract the earlier cumulative amount from the later one. For an audit, cite both and the standalone `direct` row. If the results disagree, use `"decision":"hold","usd":null` and supply the same evidence.
+
+Opening a filing costs one action. A duplicate read, a malformed action or a fourth read ends the episode with zero. Only the first final decision counts. After each terminal result the next question follows, then a session summary. Passing requires a point on every task. The JSON interface separates a policy’s answers from the grader. It cannot prevent a person with write access from changing the grader itself.
+
 ## Two ways to challenge it
 
 - Amazon Q1 FY2025 operating cash flow. A twelve-month amount and a quarterly amount end on the same day. Inspect the excluded value in the source panel.
@@ -58,4 +87,4 @@ All 991 retained amounts matched the tag, currency and dates in the [123 origina
 
 To refresh, set `SEC_CONTACT` to your contact email for the SEC fair access header. Run `node tools/collect.mjs` for the fixed cutoff and `node tools/audit.mjs` for a direct cross-check against the original inline XBRL. Both cache files under `.cache/` and pace requests. A refresh can differ as SEC metadata changes. Review any diff and rerun the tests before publishing.
 
-Built for Geek Room × Future AGI Hacks, Track 05. A ChatGPT coding agent wrote the application, tests and supporting material. No analyst study has been conducted.
+Built for Geek Room × Future AGI Hacks, Research and knowledge work. Work on Periodglass began December 26, 2026. A ChatGPT coding agent wrote the application, tests and supporting material. No analyst study has been conducted.

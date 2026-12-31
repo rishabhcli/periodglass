@@ -7,7 +7,9 @@
     "test": "node --test tests/*.test.mjs",
     "start": "node tools/serve.mjs",
     "evidence": "node tools/evaluate.mjs",
-    "browser": "node tools/browser.mjs"
+    "browser": "node tools/browser.mjs",
+    "desk": "node desk/run.mjs",
+    "test:desk": "node --test desk/*.test.mjs"
   },
   "devDependencies": {
     "@future-agi/agent-learning-kit": "0.4.1",
